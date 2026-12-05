@@ -23,3 +23,19 @@ Detector sin IA:
 ```bash
 npx impeccable detect src/
 ```
+
+## Cómo actualizar la web
+
+Todo lo que cambia a menudo está en `lib/site.ts`:
+
+- **Book:** el orden de la lista es el orden en la web (las mejores primero). Las fotos van en `public/img/book/` en dos tamaños (`-800.webp` y `-1600.webp`).
+- **Digitales:** `public/img/digitals/`.
+- **Medidas:** `stats` y `measuredOn`.
+- **Contacto:** `contact`.
+
+La comp card está en `public/onai-oviedo-compcard.pdf`.
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+```

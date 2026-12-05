@@ -1,11 +1,27 @@
 /*
   Everything Onai may want to change lives here.
   - Reorder the book by moving lines up or down (strongest photos first).
-  - "wide: true" makes a horizontal photo take two columns.
-  - Update the stats after re-measuring and change "measuredOn".
+  - `wide: true` makes a horizontal photo take two columns.
+  - `feature: true` shows that photo full width on phones.
+  - Keep the grid even: on computers, portrait photos + 2 per wide photo should add up to a multiple of 3.
+  - After re-measuring, update `stats` and `measuredOn`.
 */
-window.SITE = {
+
+export type Photo = { src: string; w: number; h: number; alt: string; credit: string; wide?: boolean; feature?: boolean };
+
+export const site = {
+  name: "Onai Oviedo",
+  city: "Barcelona",
+  instagram: "oniicsss",
   measuredOn: "January 2026",
+  heightCm: 181,
+  shoeEu: 44,
+  contact: {
+    agency: "La Ruina Mgmt",
+    person: "Albert Mas, agent",
+    email: "laruina.mgmt@gmail.com",
+  },
+  credits: ["Dellacroce", "Unlucky13", "Floriach Archives"],
   stats: [
     ["Height", "181 cm / 5'11\""],
     ["Chest", "93 cm"],
@@ -15,10 +31,10 @@ window.SITE = {
     ["Shoes", "44 EU"],
     ["Hair", "Brown, locs"],
     ["Eyes", "Brown"],
-    ["Based in", "Barcelona"]
-  ],
+    ["Based in", "Barcelona"],
+  ] as [string, string][],
   book: [
-    { src: "flor_4259", w: 1600, h: 2388, alt: "Portrait in a green Floriach zip hoodie against leaves", credit: "Floriach Archives" },
+    { src: "flor_4259", w: 1600, h: 2388, alt: "Portrait in a green Floriach zip hoodie against leaves", credit: "Floriach Archives", feature: true },
     { src: "della_01", w: 1600, h: 2400, alt: "Leaning on a post in a hay barn, striped shirt", credit: "Dellacroce" },
     { src: "u13post_09", w: 1600, h: 2000, alt: "Sitting on a dark stairwell, all-white outfit", credit: "Unlucky13" },
     { src: "flor_4271", w: 1600, h: 2388, alt: "Close portrait in a black cap and green hoodie", credit: "Floriach Archives" },
@@ -29,8 +45,9 @@ window.SITE = {
     { src: "u13post_10", w: 1600, h: 2413, alt: "Seated in white, holding flowers, warm light", credit: "Unlucky13" },
     { src: "flor_4268", w: 1600, h: 2388, alt: "Sitting on grass, camo shorts, flash", credit: "Floriach Archives" },
     { src: "u13post_04", w: 1600, h: 2413, alt: "Close-up with warm flash, eyes closed", credit: "Unlucky13" },
-    { src: "u13post_02", w: 1248, h: 832, alt: "Low light portrait on black, white jacket", credit: "Unlucky13", wide: true }
-  ],
+    { src: "u13post_01", w: 832, h: 1248, alt: "Warm flash, red-stained white trousers, a hand over the face", credit: "Unlucky13" },
+    { src: "u13post_02", w: 1248, h: 832, alt: "Low light portrait on black, white jacket", credit: "Unlucky13", wide: true },
+  ] as Photo[],
   digitals: [
     { src: "pola_4186", alt: "Digital: face, front" },
     { src: "pola_4196", alt: "Digital: three-quarter" },
@@ -38,6 +55,6 @@ window.SITE = {
     { src: "pola_4189", alt: "Digital: waist up" },
     { src: "pola_4199", alt: "Digital: full length, three-quarter" },
     { src: "pola_4192", alt: "Digital: full length, front" },
-    { src: "pola_4205", alt: "Digital: full length, profile" }
-  ]
+    { src: "pola_4205", alt: "Digital: full length, profile" },
+  ],
 };
