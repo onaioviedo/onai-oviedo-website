@@ -133,3 +133,16 @@ html:has(.chap) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
   .flip__slide figure, .flip__chapter, .flip__cover-img, .chap__title, .chap__cover h1 span, .chap__cover h1 em { transform: none !important; }
 }
 body:has(.demo-home), body:has(.idx), body:has(.flip) { background: var(--paper); color: var(--ink); color-scheme: light; }
+
+/* Name typography options */
+html:has(.names) { scroll-snap-type: y mandatory; }
+.names__opt { position: relative; height: 100svh; overflow: hidden; display: grid; align-content: end; padding: var(--pad); scroll-snap-align: start; color: #fff; }
+.names__opt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.names__opt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent 25%, transparent 50%, rgba(0,0,0,.6)); }
+.names__h { position: relative; z-index: 1; margin: 0 0 28px; font-weight: inherit; }
+.names__h--stack { display: flex; flex-direction: column; font-size: clamp(80px, 15vw, 230px); line-height: .85; letter-spacing: -.01em; }
+.names__h--stack em { padding-left: .5em; }
+.names__h--line { font-size: clamp(64px, 12vw, 190px); line-height: .95; letter-spacing: .02em; display: flex; flex-wrap: wrap; column-gap: .3em; }
+.names__h--caps { font-size: clamp(34px, 7vw, 108px); line-height: 1; letter-spacing: .32em; text-transform: uppercase; display: flex; flex-wrap: wrap; column-gap: .5em; }
+.names__label { position: relative; z-index: 1; margin: 0; font: 500 12px/1.5 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+.names__label small { display: block; font-size: 13px; letter-spacing: 0; text-transform: none; opacity: .8; max-width: 44ch; }

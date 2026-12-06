@@ -4,6 +4,7 @@ const demos = [
   ["hojear", "1 · Hojear"],
   ["capitulos", "2 · Capítulos"],
   ["indice", "3 · Índice"],
+  ["nombre", "Tipografía"],
 ] as const;
 
 /** Small switcher shown only on the concept demos (not part of the real site). */
