@@ -13,7 +13,8 @@
   --pad: clamp(20px, 4vw, 56px);
   --gap: clamp(8px, 1.2vw, 16px);
   --ease: cubic-bezier(.16, 1, .3, 1);
-  --label: 500 12px/1.2 var(--sans);
+  --label: 400 12px/1.2 var(--sans);
+  --key: 400 1em/1.2 var(--serif);
   color-scheme: dark;
 }
 
@@ -50,11 +51,12 @@ svg { flex: none; }
   transform: scale(calc(1 + var(--p, 0) * .12)); filter: brightness(calc(1 - var(--p, 0) * .6)); animation: settle 1.6s var(--ease) both; }
 @keyframes settle { from { scale: 1.06; opacity: 0; } }
 .story__cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent 25%, transparent 55%, rgba(0,0,0,.55)); pointer-events: none; }
-.story__cover h1 { position: relative; z-index: 1; font: 400 clamp(84px, 16vw, 240px)/.82 var(--serif); letter-spacing: -.02em; display: flex; flex-direction: column; margin-bottom: 28px; }
-.story__cover h1 span { transform: translateX(calc(var(--p, 0) * -20vw)); }
-.story__cover h1 em { padding-left: .5em; transform: translateX(calc(var(--p, 0) * 20vw)); }
+.story__cover h1 { position: relative; z-index: 1; font: 400 clamp(36px, 7.4vw, 116px)/1.05 var(--serif); letter-spacing: .3em; text-transform: uppercase; display: flex; flex-wrap: wrap; column-gap: .6em; margin: 0 -.3em 28px 0; }
+.story__cover h1 span { display: inline-block; }
+.story__cover h1 span:first-child { transform: translateX(calc(var(--p, 0) * -20vw)); }
+.story__cover h1 span:last-child { transform: translateX(calc(var(--p, 0) * 20vw)); }
 .story__facts { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.story__facts p { margin: 0; }
+.story__facts p { margin: 0; font-family: var(--serif); font-size: 14px; letter-spacing: .24em; }
 .story__facts a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 10px 0; }
 
 /* CHAPTERS */
@@ -66,7 +68,7 @@ svg { flex: none; }
 .story__stage figure img { width: 100%; height: 100%; object-fit: cover; }
 .story__rail { position: fixed; z-index: 5; left: var(--pad); top: 50%; translate: 0 -50%; display: grid; gap: 12px; opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
 .story__rail.is-on { opacity: 1; pointer-events: auto; }
-.story__rail button { background: none; border: 0; padding: 2px 0; text-align: left; color: var(--dim); cursor: pointer; transition: color .3s var(--ease); }
+.story__rail button { font-family: var(--serif); font-size: 13px; letter-spacing: .24em; background: none; border: 0; padding: 2px 0; text-align: left; color: var(--dim); cursor: pointer; transition: color .3s var(--ease); }
 .story__rail button[aria-current], .story__rail button:hover { color: var(--fg); }
 @media (max-width: 899px) { .story__rail { top: auto; bottom: 18px; translate: none; display: flex; gap: 18px; } .story__rail button { letter-spacing: .2em; } }
 
@@ -74,6 +76,7 @@ svg { flex: none; }
 .panel { min-height: 100svh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; padding: 96px var(--pad) var(--pad); }
 .panel__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: clamp(24px, 4vw, 48px); }
 .panel__head p { margin: 0; color: var(--dim); text-align: right; }
+.panel__head h2 { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 30px); letter-spacing: .3em; }
 
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 66vw; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad) 14px; margin: 0 calc(var(--pad) * -1); scroll-padding-inline: var(--pad); scrollbar-width: thin; scrollbar-color: var(--fg) transparent; }
 @media (min-width: 900px) { .strip { grid-auto-columns: calc((100% - 3 * var(--gap)) / 4.3); } }
@@ -84,14 +87,14 @@ svg { flex: none; }
 @media (min-width: 700px) { .stats { grid-template-columns: repeat(3, 1fr); } }
 .stats div { border-bottom: 1px solid var(--line); padding: 16px 0; }
 .stats dt { color: var(--dim); font-size: 11px; }
-.stats dd { margin: 6px 0 0; font: 400 clamp(22px, 2.6vw, 34px)/1.15 var(--sans); letter-spacing: -.01em; }
+.stats dd { margin: 8px 0 0; font: 400 clamp(20px, 2.4vw, 30px)/1.2 var(--serif); letter-spacing: .06em; }
 
 .btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid var(--fg); text-decoration: none; transition: background .3s var(--ease), color .3s var(--ease); }
 .btn:hover { background: var(--fg); color: var(--bg); }
 
 .contact { justify-content: space-between; }
 .contact__body { display: grid; gap: 18px; align-content: center; flex: 1; }
-.contact__mail { font: 400 clamp(28px, 6vw, 88px)/1.05 var(--sans); letter-spacing: -.03em; text-decoration: none; overflow-wrap: anywhere; width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); }
+.contact__mail { font: 400 clamp(20px, 4.6vw, 64px)/1.1 var(--serif); letter-spacing: .06em; text-decoration: none; overflow-wrap: anywhere; width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); }
 .contact__mail:hover, .contact__mail:focus-visible { background-size: 100% 1px; }
 .contact__ig { width: fit-content; }
 .contact__credits { color: var(--dim); margin: 12px 0 0; }
@@ -102,5 +105,8 @@ svg { flex: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
-  .story__cover img, .story__cover h1 span, .story__cover h1 em { transform: none !important; filter: none !important; }
+  .story__cover img, .story__cover h1 span { transform: none !important; filter: none !important; }
 }
+.nav__mark { font-family: var(--serif); font-size: 13px; letter-spacing: .3em; }
+.nav__mark, .nav nav { white-space: nowrap; }
+@media (max-width: 560px) { .nav__mark { font-size: 11px; letter-spacing: .18em; } .nav nav { gap: 10px; letter-spacing: .1em; } }

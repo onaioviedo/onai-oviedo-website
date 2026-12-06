@@ -69,7 +69,7 @@ export default function Story({ comp }: { comp: string }) {
           alt="Onai Oviedo in a striped shirt in front of a horse paddock"
           fetchPriority="high"
         />
-        <h1><span>Onai</span><em>Oviedo</em></h1>
+        <h1><span>Onai</span> <span>Oviedo</span></h1>
         <div className="story__facts">
           <p className="num">{site.city} / {site.heightCm} cm / {site.shoeEu} EU</p>
           <a href={comp} download><Download /> Comp card</a>

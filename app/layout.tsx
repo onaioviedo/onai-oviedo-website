@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter_Tight } from "next/font/google";
+import { Cinzel, Tenor_Sans } from "next/font/google";
 import "./globals.css";
 
-const serif = Instrument_Serif({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--font-serif" });
-const sans = Inter_Tight({ weight: ["400", "500", "600"], subsets: ["latin"], variable: "--font-sans" });
+// Cinzel (capitals) for the name and key details; Tenor Sans for everything else.
+const serif = Cinzel({ weight: ["400"], subsets: ["latin"], variable: "--font-serif" });
+const sans = Tenor_Sans({ weight: "400", subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
