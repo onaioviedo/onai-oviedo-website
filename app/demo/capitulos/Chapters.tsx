@@ -77,7 +77,6 @@ export default function Chapters() {
             <span key={p.src} className="chap__snap" style={{ top: `${i * 100}svh` }} aria-hidden="true" />
           ))}
           <div className="chap__stage">
-            <h2 className="chap__title">{s.name}</h2>
             {s.photos.map((p, i) => (
               <figure key={p.src} style={{ zIndex: i + 1, aspectRatio: `${p.w} / ${p.h}`, height: `min(78svh, ${((86 * p.h) / p.w).toFixed(2)}vw)` }}>
                 <img src={img(p.src, 1600)} alt={p.alt} width={p.w} height={p.h} loading={k === 0 ? "eager" : "lazy"} decoding="async" />

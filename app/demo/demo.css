@@ -132,3 +132,4 @@ html:has(.chap) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .flip__slide figure, .flip__chapter, .flip__cover-img, .chap__title, .chap__cover h1 span, .chap__cover h1 em { transform: none !important; }
 }
+body:has(.demo-home), body:has(.idx), body:has(.flip) { background: var(--paper); color: var(--ink); color-scheme: light; }
