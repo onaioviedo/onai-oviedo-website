@@ -25,13 +25,16 @@ export default function Chapters() {
         const r = sec.getBoundingClientRect();
         const p = clamp(-r.top / (r.height - vh));
         if (r.top < vh * 0.5 && r.bottom > vh * 0.5) act = k;
+        // Snap anchors mark where each photo is fully in. Between two anchors the next photo
+        // slides up; scroll-snap makes sure the page always comes to rest on a whole photo.
+        const marks = Array.from(sec.querySelectorAll<HTMLElement>(".chap__snap"), (m) => m.offsetTop);
+        const y = -r.top;
         const figs = sec.querySelectorAll<HTMLElement>("figure");
         const n = figs.length;
-        const steps = Math.max(1, n - 1);
-        const reveal = (i: number) => (i === 0 ? 1 : clamp(p * steps * 1.15 - (i - 1)));
+        const reveal = (i: number) => (i === 0 ? 1 : i >= n ? 0 : clamp((y - marks[i - 1]) / (marks[i] - marks[i - 1])));
         figs.forEach((f, i) => {
           const r0 = reveal(i);
-          const covered = i < n - 1 ? reveal(i + 1) : 0;
+          const covered = reveal(i + 1);
           if (reduce) {
             f.style.opacity = String(r0 > 0.5 ? 1 : 0);
           } else {
@@ -66,13 +69,16 @@ export default function Chapters() {
           key={s.name}
           ref={(el) => { secs.current[k] = el; }}
           className="chap__sec"
-          style={{ height: `${(s.photos.length + 0.6) * 100}svh` }}
+          style={{ height: `${s.photos.length * 100}svh` }}
           aria-label={s.name}
         >
+          {s.photos.map((p, i) => (
+            <span key={p.src} className="chap__snap" style={{ top: `${i * 100}svh` }} aria-hidden="true" />
+          ))}
           <div className="chap__stage">
             <h2 className="chap__title">{s.name}</h2>
             {s.photos.map((p, i) => (
-              <figure key={p.src} style={{ zIndex: i + 1 }}>
+              <figure key={p.src} style={{ zIndex: i + 1, aspectRatio: `${p.w} / ${p.h}`, height: `min(78svh, ${((86 * p.h) / p.w).toFixed(2)}vw)` }}>
                 <img src={img(p.src, 1600)} alt={p.alt} width={p.w} height={p.h} loading={k === 0 ? "eager" : "lazy"} decoding="async" />
               </figure>
             ))}

@@ -74,12 +74,15 @@
 .chap__cover h1 span { transform: translateX(calc(var(--p, 0) * -20vw)); }
 .chap__cover h1 em { padding-left: .5em; transform: translateX(calc(var(--p, 0) * 20vw)); }
 .chap__cover p { position: absolute; right: var(--pad); bottom: calc(var(--pad) + 8px); margin: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+html:has(.chap) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
+.chap__cover, .chap__end { scroll-snap-align: start; }
 .chap__sec { position: relative; }
+.chap__snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
 .chap__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
 .chap__title { position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
   font: italic 400 clamp(72px, 19vw, 320px)/.85 var(--serif); letter-spacing: -.03em; color: #f6f4f0; opacity: .14;
   transform: translateY(calc((.5 - var(--p, 0)) * 18svh)); }
-.chap__stage figure { grid-area: 1 / 1; margin: 0; height: min(78svh, 1000px); aspect-ratio: 2/3; max-width: 86vw; will-change: clip-path, transform;
+.chap__stage figure { grid-area: 1 / 1; margin: 0; max-height: 1000px; will-change: clip-path, transform;
   box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
 .chap__stage figure img { width: 100%; height: 100%; object-fit: cover; }
 .chap__count { position: absolute; right: var(--pad); bottom: var(--pad); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
