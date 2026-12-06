@@ -65,7 +65,8 @@ export default function Book({ photos }: { photos: Photo[] }) {
         <button className="lightbox__btn lightbox__prev" onClick={() => go(-1)} aria-label="Previous photo"><ChevronLeft /></button>
         <img src={`/img/book/${p.src}-1600.webp`} alt={p.alt} />
         <button className="lightbox__btn lightbox__next" onClick={() => go(1)} aria-label="Next photo"><ChevronRight /></button>
-        <p className="lightbox__count"><span className="num">{cur + 1} / {photos.length}</span> · {p.credit}</p>
+        <p className="lightbox__credit">{p.credit}</p>
+        <span className="lightbox__progress" style={{ transform: `scaleX(${(cur + 1) / photos.length})` }} aria-hidden="true" />
       </dialog>
     </>
   );

@@ -157,7 +157,8 @@ svg { flex: none; }
 .lightbox__close { top: 8px; right: 8px; }
 .lightbox__prev { left: 4px; top: 50%; translate: 0 -50%; }
 .lightbox__next { right: 4px; top: 50%; translate: 0 -50%; }
-.lightbox__count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin: 0; }
+.lightbox__credit { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font: italic 22px/1 var(--serif); opacity: .85; margin: 0; }
+.lightbox__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #fff; transform-origin: left; transition: transform .45s var(--ease); }
 .lightbox :focus-visible { outline-color: #fff; }
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
