@@ -34,7 +34,7 @@ export const site = {
     { src: "dos_04", x: 3, y: 50, w: 9 },
     { src: "gng_01", x: 60, y: 6, w: 8 },
   ] as { src: string; x: number; y: number; w: number; m?: [number, number, number] }[],
-  credits: ["Coldculture", "GNG.LA", "Gods", "Dosantimed", "Unlucky13", "Floriach", "Dellacroce"],
+  credits: ["Coldculture", "GNG.LA", "Gods", "Dosantimed", "Unlucky13", "Floriach Archives", "Dellacroce"],
   stats: [
     ["Height", "181 cm / 5'11\""],
     ["Chest", "93 cm"],
@@ -75,10 +75,10 @@ export const site = {
     { src: "dos_03", w: 2400, h: 3000, alt: "Camo jacket and red trousers against a shutter", credit: "Dosantimed", hd: true },
     { src: "dos_08", w: 2400, h: 3000, alt: "Mid-step in red trousers, warm sunlight", credit: "Dosantimed", hd: true },
     // Earlier work
-    { src: "flor_4259", w: 1600, h: 2388, alt: "Portrait in a green Floriach zip hoodie against leaves", credit: "Floriach", feature: true },
-    { src: "flor_4271", w: 1600, h: 2388, alt: "Close portrait in a black cap and green hoodie", credit: "Floriach" },
-    { src: "flor_4267", w: 1600, h: 1072, alt: "Two-shot by an iron gate at dusk", credit: "Floriach", wide: true },
-    { src: "flor_4268", w: 1600, h: 2388, alt: "Sitting on grass, camo shorts, flash", credit: "Floriach" },
+    { src: "flor_4259", w: 1600, h: 2388, alt: "Portrait in a green Floriach zip hoodie against leaves", credit: "Floriach Archives", feature: true },
+    { src: "flor_4271", w: 1600, h: 2388, alt: "Close portrait in a black cap and green hoodie", credit: "Floriach Archives" },
+    { src: "flor_4267", w: 1600, h: 1072, alt: "Two-shot by an iron gate at dusk", credit: "Floriach Archives", wide: true },
+    { src: "flor_4268", w: 1600, h: 2388, alt: "Sitting on grass, camo shorts, flash", credit: "Floriach Archives" },
   ] as Photo[],
   digitals: [
     { src: "pola_4186", alt: "Digital: face, front" },
