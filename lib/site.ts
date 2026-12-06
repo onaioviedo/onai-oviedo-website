@@ -7,7 +7,7 @@
   - After re-measuring, update `stats` and `measuredOn`.
 */
 
-export type Photo = { src: string; w: number; h: number; alt: string; credit: string; wide?: boolean; feature?: boolean };
+export type Photo = { src: string; w: number; h: number; alt: string; credit: string; wide?: boolean; feature?: boolean; hd?: boolean };
 
 export const site = {
   name: "Onai Oviedo",
@@ -20,7 +20,9 @@ export const site = {
   contact: {
     email: "oviedo.onai@gmail.com" as string,
   },
-  credits: ["Dellacroce", "Unlucky13", "Floriach"],
+  // Cover photo (full screen at the top). pos = which point of the photo stays in view on phones.
+  cover: { src: "cc_02", w: 3200, h: 2400, pos: "44% 30%", alt: "Onai Oviedo in a red puffer, hood up, on concrete stairs (Coldculture)" },
+  credits: ["Coldculture", "GNG.LA", "Gods", "Dosantimed", "Unlucky13", "Floriach", "Dellacroce"],
   stats: [
     ["Height", "181 cm / 5'11\""],
     ["Chest", "93 cm"],
@@ -33,6 +35,34 @@ export const site = {
     ["Based in", "Barcelona"],
   ] as [string, string][],
   book: [
+    // Coldculture (Sep 2026)
+    { src: "coldculture_02", w: 2400, h: 1800, alt: "Red puffer, hood up, sitting on concrete stairs", credit: "Coldculture", wide: true, hd: true },
+    { src: "coldculture_01", w: 2400, h: 1920, alt: "Carrying a framed painting through a dark basement", credit: "Coldculture", wide: true, hd: true },
+    { src: "coldculture_04", w: 2400, h: 1920, alt: "Beige fleece and plaid trousers on a stairwell, with two other models", credit: "Coldculture", wide: true, hd: true },
+    { src: "coldculture_03", w: 2400, h: 1350, alt: "Carrying a framed painting out of a freight lift", credit: "Coldculture", wide: true, hd: true },
+    // GNG.LA (Nov 2026)
+    { src: "gng_01", w: 2400, h: 3000, alt: "Black GANG hoodie against a dark shutter", credit: "GNG.LA", hd: true },
+    { src: "gng_06", w: 2400, h: 3000, alt: "Red sunglasses, green G.N.G sweatshirt", credit: "GNG.LA", hd: true },
+    { src: "gng_02", w: 2400, h: 3000, alt: "Grey sweatshirt and light jeans, leaning back", credit: "GNG.LA", hd: true },
+    { src: "gng_03", w: 2400, h: 3200, alt: "Lying on a white mattress in a two-tone track jacket", credit: "GNG.LA", hd: true },
+    { src: "gng_05", w: 2400, h: 3000, alt: "Black GNG tee by a caravan", credit: "GNG.LA", hd: true },
+    { src: "gng_07", w: 2400, h: 3000, alt: "Hand over the face, against a white brick wall", credit: "GNG.LA", hd: true },
+    { src: "gng_08", w: 2400, h: 3200, alt: "Olive hoodie, red sunglasses, concrete wall", credit: "GNG.LA", hd: true },
+    { src: "gng_09", w: 2400, h: 3000, alt: "Black tee and brown trousers against red brick", credit: "GNG.LA", hd: true },
+    // Gods (Sep 2026)
+    { src: "gods_02", w: 2400, h: 3000, alt: "Portrait in a dark denim jacket, white wall", credit: "Gods", hd: true },
+    { src: "gods_05", w: 2400, h: 3000, alt: "Crouched in full denim, head resting on the arms", credit: "Gods", hd: true },
+    { src: "gods_06", w: 2400, h: 3000, alt: "Full length in a dark denim set", credit: "Gods", hd: true },
+    { src: "gods_04", w: 2400, h: 3000, alt: "From behind, denim jacket with Gods logo, locs flying", credit: "Gods", hd: true },
+    { src: "gods_01", w: 2400, h: 3000, alt: "Shirtless, crouched, in dark jeans", credit: "Gods", hd: true },
+    { src: "gods_03", w: 1295, h: 1727, alt: "Sitting on the floor in an open denim jacket", credit: "Gods" },
+    // Dosantimed (Oct 2026)
+    { src: "dos_01", w: 2400, h: 3600, alt: "Close portrait in a blue tee against a metal shutter", credit: "Dosantimed", hd: true },
+    { src: "dos_04", w: 2400, h: 3000, alt: "Camo-lined hood, close-up", credit: "Dosantimed", hd: true },
+    { src: "dos_06", w: 2400, h: 3000, alt: "Crouching in camo and red trousers by a gate", credit: "Dosantimed", hd: true },
+    { src: "dos_03", w: 2400, h: 3000, alt: "Camo jacket and red trousers against a shutter", credit: "Dosantimed", hd: true },
+    { src: "dos_08", w: 2400, h: 3000, alt: "Mid-step in red trousers, warm sunlight", credit: "Dosantimed", hd: true },
+    // Earlier work
     { src: "flor_4259", w: 1600, h: 2388, alt: "Portrait in a green Floriach zip hoodie against leaves", credit: "Floriach", feature: true },
     { src: "della_01", w: 1600, h: 2400, alt: "Leaning on a post in a hay barn, striped shirt", credit: "Dellacroce" },
     { src: "u13post_09", w: 1600, h: 2000, alt: "Sitting on a dark stairwell, all-white outfit", credit: "Unlucky13" },
@@ -66,4 +96,4 @@ export const shoots = site.book.reduce<{ name: string; photos: Photo[] }[]>((acc
   return acc;
 }, []);
 
-export const img = (src: string, size: 800 | 1600) => `/img/book/${src}-${size}.webp`;
+export const img = (src: string, size: 800 | 1600 | 2400) => `/img/book/${src}-${size}.webp`;

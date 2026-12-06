@@ -61,12 +61,13 @@ export default function Story({ comp }: { comp: string }) {
     <>
       <section className="story__cover" ref={cover} id="top" aria-label="Cover">
         <img
-          src="/img/hero/della_05-1000.webp"
-          srcSet="/img/hero/della_05-1000.webp 1000w, /img/hero/della_05-2000.webp 1800w"
-          sizes="100vw"
-          width={1800}
-          height={2700}
-          alt="Onai Oviedo in a striped shirt in front of a horse paddock"
+          src={`/img/hero/${site.cover.src}-1200.webp`}
+          srcSet={[1200, 2400, 3200].map((s) => `/img/hero/${site.cover.src}-${s}.webp ${s}w`).join(", ")}
+          sizes="(orientation: portrait) 240vw, 100vw"
+          width={site.cover.w}
+          height={site.cover.h}
+          style={{ objectPosition: site.cover.pos }}
+          alt={site.cover.alt}
           fetchPriority="high"
         />
         <h1><span>Onai</span> <span>Oviedo</span></h1>
@@ -96,7 +97,7 @@ export default function Story({ comp }: { comp: string }) {
                 >
                   <img
                     src={img(p.src, 800)}
-                    srcSet={`${img(p.src, 800)} 800w, ${img(p.src, 1600)} ${p.w}w`}
+                    srcSet={p.hd ? `${img(p.src, 800)} 800w, ${img(p.src, 1600)} 1600w, ${img(p.src, 2400)} 2400w` : `${img(p.src, 800)} 800w, ${img(p.src, 1600)} ${p.w}w`}
                     sizes={p.w > p.h ? "86vw" : "(min-width: 900px) 52svh, 86vw"}
                     alt={p.alt}
                     width={p.w}
