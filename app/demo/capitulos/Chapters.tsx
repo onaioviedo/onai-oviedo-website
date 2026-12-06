@@ -39,8 +39,9 @@ export default function Chapters() {
             f.style.opacity = String(r0 > 0.5 ? 1 : 0);
           } else {
             f.style.clipPath = `inset(${(1 - r0) * 100}% 0 0 0)`;
-            f.style.transform = `scale(${1 + (1 - r0) * 0.08 - covered * 0.08})`;
-            f.style.filter = `brightness(${1 - covered * 0.55})`;
+            f.style.transform = `scale(${1 + (1 - r0) * 0.06 - covered * 0.06})`;
+            f.style.filter = covered > 0 ? `blur(${covered * 14}px) brightness(${1 - covered * 0.35})` : "";
+            f.style.opacity = String(1 - covered * 0.7);
           }
         });
         sec.style.setProperty("--p", String(p));
