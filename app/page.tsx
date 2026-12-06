@@ -89,9 +89,13 @@ export default function Home() {
             <p className="credits">Worked with {site.credits.join(" · ")}</p>
           </div>
           <div className="contact__card">
-            <h3>Bookings via {site.contact.agency}</h3>
-            <p>{site.contact.person}</p>
-            <a className="contact__mail" href={mail}>{site.contact.email}</a>
+            <h3>Bookings</h3>
+            <p>Direct with {site.name}, {site.city}</p>
+            {site.contact.email ? (
+              <a className="contact__mail" href={mail}>{site.contact.email}</a>
+            ) : (
+              <a className="contact__mail" href={`https://ig.me/m/${site.instagram}`} rel="noopener" target="_blank">Message on Instagram</a>
+            )}
             <a className="contact__ig" href={`https://www.instagram.com/${site.instagram}/`} rel="noopener" target="_blank">Instagram @{site.instagram}</a>
           </div>
         </section>

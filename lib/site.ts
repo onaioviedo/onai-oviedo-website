@@ -16,10 +16,10 @@ export const site = {
   measuredOn: "January 2026",
   heightCm: 181,
   shoeEu: 44,
+  // Direct contact (onai's choice, Dec 2026). Fill in email to show a mail link;
+  // until then the card points to Instagram DMs.
   contact: {
-    agency: "La Ruina Mgmt",
-    person: "Albert Mas, agent",
-    email: "laruina.mgmt@gmail.com",
+    email: "" as string,
   },
   credits: ["Dellacroce", "Unlucky13", "Floriach Archives"],
   stats: [
