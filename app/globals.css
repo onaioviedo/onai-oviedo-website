@@ -37,7 +37,7 @@ svg { flex: none; }
 }
 
 /* NAV */
-.nav { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 20px var(--pad); color: #fff; mix-blend-mode: difference; }
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 20px var(--pad); color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.35); background: linear-gradient(rgba(18,18,18,.35), transparent); }
 .nav a { text-decoration: none; }
 .nav nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
 .nav nav a { position: relative; padding: 6px 0; }
