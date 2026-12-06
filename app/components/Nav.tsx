@@ -5,7 +5,7 @@ export default function Nav() {
       <nav aria-label="Main">
         <a href="#book">Book</a>
         <a href="#digitals">Digitals</a>
-        <a href="#stats">Stats</a>
+        <a href="#measurements">Measurements</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>

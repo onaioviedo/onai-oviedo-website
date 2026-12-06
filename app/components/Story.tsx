@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- photos are pre-optimized WebP with srcset */
+import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { shoots, site, img } from "@/lib/site";
 import { Download } from "./Icons";
@@ -70,6 +71,21 @@ export default function Story({ comp }: { comp: string }) {
           alt={site.cover.alt}
           fetchPriority="high"
         />
+        {site.highlights.map((h, i) => {
+          const p = site.book.find((b) => b.src === h.src);
+          if (!p) return null;
+          const [mx, my, mw] = h.m ?? [0, 0, 0];
+          return (
+            <div
+              key={h.src}
+              className={`story__hl${h.m ? "" : " is-desk"}`}
+              style={{ "--x": `${h.x}%`, "--y": `${h.y}%`, "--w": `${h.w}vw`, "--mx": `${mx}%`, "--my": `${my}%`, "--mw": `${mw}vw`, "--d": `${0.9 + i * 0.45}s`, "--sp": `${30 + ((i * 37) % 50)}svh` } as React.CSSProperties}
+              aria-hidden="true"
+            >
+              <img src={img(p.src, 800)} width={p.w} height={p.h} alt="" decoding="async" />
+            </div>
+          );
+        })}
         <h1><span>Onai</span> <span>Oviedo</span></h1>
         <div className="story__facts">
           <p className="num">{site.city} / {site.heightCm} cm / {site.shoeEu} EU</p>

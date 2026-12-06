@@ -37,9 +37,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="panel" id="stats" aria-labelledby="stats-title">
+        <section className="panel" id="measurements" aria-labelledby="stats-title">
           <div className="panel__head">
-            <h2 id="stats-title">Stats</h2>
+            <h2 id="stats-title">Measurements</h2>
             <p>Measured {site.measuredOn}</p>
           </div>
           <dl className="stats">

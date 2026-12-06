@@ -110,3 +110,16 @@ svg { flex: none; }
 .nav__mark { font-family: var(--serif); font-size: 13px; letter-spacing: .3em; }
 .nav__mark, .nav nav { white-space: nowrap; }
 @media (max-width: 560px) { .nav__mark { font-size: 11px; letter-spacing: .18em; } .nav nav { gap: 10px; letter-spacing: .1em; } }
+@media (max-width: 440px) { .nav { gap: 10px; } .nav__mark { font-size: 10px; letter-spacing: .12em; } .nav nav { gap: 8px; letter-spacing: .04em; font-size: 9.5px; } }
+
+/* COVER HIGHLIGHTS: smaller photos that land one by one over the cover, then drift up as you scroll */
+.story__hl { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: var(--w); pointer-events: none;
+  transform: translateY(calc(var(--p, 0) * var(--sp) * -1)); opacity: calc(1 - var(--p, 0) * 1.6); }
+.story__hl img { display: block; width: 100%; height: auto; box-shadow: 0 14px 40px rgba(0,0,0,.45);
+  opacity: 0; animation: hlIn 1.2s var(--ease) var(--d) forwards; }
+@keyframes hlIn { from { opacity: 0; transform: translateY(24px) scale(.94); filter: blur(12px); } to { opacity: 1; transform: none; filter: none; } }
+@media (max-width: 700px) {
+  .story__hl { left: var(--mx); top: var(--my); width: var(--mw); }
+  .story__hl.is-desk { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .story__hl img { animation: none; opacity: 1; } .story__hl { transform: none; } }

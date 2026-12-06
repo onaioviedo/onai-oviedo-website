@@ -22,6 +22,18 @@ export const site = {
   },
   // Cover photo (full screen at the top). pos = which point of the photo stays in view on phones.
   cover: { src: "cc_02", w: 3200, h: 2400, pos: "44% 30%", alt: "Onai Oviedo in a red puffer, hood up, on concrete stairs (Coldculture)" },
+  // Smaller photos that appear one by one over the cover. x/y/w = position and width in % of the screen
+  // (desktop); m = same on phones (only the first 4 show on phones).
+  highlights: [
+    { src: "gng_06", x: 3, y: 12, w: 12, m: [2, 9, 23] },
+    { src: "gods_02", x: 83, y: 9, w: 13, m: [75, 9, 23] },
+    { src: "dos_01", x: 14, y: 40, w: 10, m: [3, 47, 27] },
+    { src: "coldculture_01", x: 68, y: 33, w: 15, m: [62, 50, 35] },
+    { src: "gng_09", x: 86, y: 44, w: 10 },
+    { src: "gods_05", x: 26, y: 7, w: 8 },
+    { src: "dos_04", x: 3, y: 50, w: 9 },
+    { src: "gng_01", x: 60, y: 6, w: 8 },
+  ] as { src: string; x: number; y: number; w: number; m?: [number, number, number] }[],
   credits: ["Coldculture", "GNG.LA", "Gods", "Dosantimed", "Unlucky13", "Floriach", "Dellacroce"],
   stats: [
     ["Height", "181 cm / 5'11\""],
