@@ -79,7 +79,7 @@ export default function Story({ comp }: { comp: string }) {
             <div
               key={h.src}
               className={`story__hl${h.m ? "" : " is-desk"}`}
-              style={{ "--x": `${h.x}%`, "--y": `${h.y}%`, "--w": `${h.w}vw`, "--mx": `${mx}%`, "--my": `${my}%`, "--mw": `${mw}vw`, "--d": `${0.9 + i * 0.45}s`, "--sp": `${30 + ((i * 37) % 50)}svh` } as React.CSSProperties}
+              style={{ "--x": `${h.x}%`, "--y": `${h.y}%`, "--w": `${h.w}vw`, "--mx": `${mx}%`, "--my": `${my}%`, "--mw": `${mw}vw`, "--d": `${1.6 + i * 1.1}s`, "--f": `${7 + (i % 3) * 1.5}s`, "--sp": `${30 + ((i * 37) % 50)}svh` } as React.CSSProperties}
               aria-hidden="true"
             >
               <img src={img(p.src, 800)} width={p.w} height={p.h} alt="" decoding="async" />

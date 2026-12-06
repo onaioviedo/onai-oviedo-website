@@ -30,9 +30,7 @@ export const site = {
     { src: "dos_01", x: 14, y: 40, w: 10, m: [3, 47, 27] },
     { src: "coldculture_01", x: 68, y: 33, w: 15, m: [62, 50, 35] },
     { src: "gng_09", x: 86, y: 44, w: 10 },
-    { src: "gods_05", x: 26, y: 7, w: 8 },
     { src: "dos_04", x: 3, y: 50, w: 9 },
-    { src: "gng_01", x: 60, y: 6, w: 8 },
   ] as { src: string; x: number; y: number; w: number; m?: [number, number, number] }[],
   credits: ["Coldculture", "GNG.LA", "Gods", "Dosantimed", "Unlucky13", "Floriach Archives", "Dellacroce"],
   stats: [

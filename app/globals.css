@@ -48,8 +48,8 @@ svg { flex: none; }
 /* COVER */
 .story__cover { position: relative; height: 100svh; overflow: hidden; display: grid; align-content: end; padding: var(--pad); scroll-snap-align: start; }
 .story__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
-  transform: scale(calc(1 + var(--p, 0) * .12)); filter: brightness(calc(1 - var(--p, 0) * .6)); animation: settle 1.6s var(--ease) both; }
-@keyframes settle { from { scale: 1.06; opacity: 0; } }
+  transform: scale(calc(1 + var(--p, 0) * .12)); filter: brightness(calc(1 - var(--p, 0) * .6)); animation: settle 2.6s cubic-bezier(.25,.1,.25,1) both; }
+@keyframes settle { from { scale: 1.04; opacity: 0; } }
 .story__cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent 25%, transparent 55%, rgba(0,0,0,.55)); pointer-events: none; }
 .story__cover h1 { position: relative; z-index: 1; font: 400 clamp(36px, 7.4vw, 116px)/1.05 var(--serif); letter-spacing: .3em; text-transform: uppercase; display: flex; flex-wrap: wrap; column-gap: .6em; margin: 0 -.3em 28px 0; }
 .story__cover h1 span { display: inline-block; }
@@ -115,9 +115,10 @@ svg { flex: none; }
 /* COVER HIGHLIGHTS: smaller photos that land one by one over the cover, then drift up as you scroll */
 .story__hl { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: var(--w); pointer-events: none;
   transform: translateY(calc(var(--p, 0) * var(--sp) * -1)); opacity: calc(1 - var(--p, 0) * 1.6); }
-.story__hl img { display: block; width: 100%; height: auto; box-shadow: 0 14px 40px rgba(0,0,0,.45);
-  opacity: 0; animation: hlIn 1.2s var(--ease) var(--d) forwards; }
-@keyframes hlIn { from { opacity: 0; transform: translateY(24px) scale(.94); filter: blur(12px); } to { opacity: 1; transform: none; filter: none; } }
+.story__hl img { display: block; width: 100%; height: auto; box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  opacity: 0; animation: hlIn 2.8s cubic-bezier(.25,.1,.25,1) var(--d) forwards, hlFloat var(--f) ease-in-out calc(var(--d) + 2.8s) infinite alternate; }
+@keyframes hlIn { from { opacity: 0; transform: translateY(10px); filter: blur(6px); } to { opacity: .94; transform: none; filter: none; } }
+@keyframes hlFloat { from { opacity: .94; transform: translateY(0); } to { opacity: .94; transform: translateY(-6px); } }
 @media (max-width: 700px) {
   .story__hl { left: var(--mx); top: var(--my); width: var(--mw); }
   .story__hl.is-desk { display: none; }
